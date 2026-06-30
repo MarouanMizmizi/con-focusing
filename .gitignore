@@ -20,3 +20,6 @@ __pycache__/
 # MATLAB figure-suite scratch output
 code/matlab/out/
 code/matlab/**/preview/
+
+# Manuscript sources kept out of the public repo (paper is on arXiv)
+/paper/

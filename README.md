@@ -8,11 +8,11 @@ Reproducibility suite for the paper
 > Transfer in Line-of-Sight Near-Field MIMO,"* 2026.
 > https://arxiv.org/abs/2606.28454
 
-This repository contains the LaTeX sources of the manuscript and its
-supplementary material, the figure-generation suite, and the numerical and
-computer-assisted scripts that validate every analytical claim. Everything is
-self-contained: no data files are required, and all results are regenerated
-from source.
+This repository contains the figure-generation suite and the numerical and
+computer-assisted scripts that validate every analytical claim of the paper.
+The manuscript itself is available as a preprint on
+[arXiv](https://arxiv.org/abs/2606.28454). Everything here is self-contained:
+no data files are required, and all results are regenerated from source.
 
 ## What the paper shows
 
@@ -38,13 +38,6 @@ subtend equal angles, `rt* = D/(1+rho)`, `rr* = rho D/(1+rho)`.
 con-focusing/
 ├── README.md
 ├── LICENSE                         CC BY 4.0
-├── paper/
-│   ├── main.tex                    manuscript (IEEEtran, journal)
-│   ├── supplementary.tex           all proofs; cross-refs main.tex via xr
-│   ├── bibliography.bib
-│   ├── Figures/                    figure assets used by main.tex
-│   ├── main.pdf                    pre-built
-│   └── supplementary.pdf           pre-built
 ├── proof/                          verified crossover certificate (1 Python file)
 │   └── certify_crossover.py        Arb-ball certificate backing Thm. 2(d)
 └── code/                           MATLAB-only reproducibility suite
@@ -81,25 +74,9 @@ every campaign that needs the full channel, and the named schemes
 
 ## Requirements
 
-**Paper.** A TeX distribution with `IEEEtran.cls`, `xr`, and `algorithm`/
-`algpseudocode` (e.g. TeX Live / MacTeX). Build with `pdflatex` + `bibtex`.
-
-**Code.** MATLAB R2022a+ (`exportgraphics`, `clim`); no toolboxes. Figure
-typography is rendered with LaTeX, so a LaTeX installation must be on the path
-when `cfg.save_figures = true` (on-screen display works without it).
-
-## Building the paper
-
-```bash
-cd paper
-pdflatex main && bibtex main && pdflatex main && pdflatex main
-# the supplement reads main.aux for cross-references, so build it after main:
-pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
-```
-
-The main paper and the supplement compile independently; the supplement uses
-`xr` to resolve references to theorems and equations of the main paper, so
-`main.aux` must exist first.
+MATLAB R2022a+ (`exportgraphics`, `clim`); no toolboxes. Figure typography is
+rendered with LaTeX, so a LaTeX installation must be on the path when
+`cfg.save_figures = true` (on-screen display works without it).
 
 ## Running the suite
 
@@ -119,8 +96,8 @@ flags.crossover_map = false;
 ...
 ```
 
-Figures open on screen and are **not** saved by default. To export them to
-`paper/Figures/`, set `cfg.save_figures = true` in the config block. The
+Figures open on screen and are **not** saved by default. To export them to a
+`Figures/` directory, set `cfg.save_figures = true` in the config block. The
 acquisition Monte-Carlo runs in `mode = 'testing'` (fast) by default; switch
 `cfg.acquisition.mode = 'paper'` for the final 2000-trial curves.
 
@@ -136,10 +113,10 @@ acquisition Monte-Carlo runs in `mode = 'testing'` (fast) by default; switch
 | Lemma 2 — depth-of-focus tolerance          | `campaign_depth_of_focus`| console table |
 | Sec. V — blind range inversion              | `campaign_blind_protocol`| console table |
 
-Figures 1–4 and 6 are schematic (geometry/concept) and are shipped as static
-assets in `paper/Figures/`. Every campaign validates the closed-form theory
-against the **exact spherical channel** (no Fresnel approximation) built by
-`cf.channel_full`.
+Figures 1–4 and 6 are schematic (geometry/concept) figures of the manuscript;
+see the [arXiv preprint](https://arxiv.org/abs/2606.28454). Every campaign
+validates the closed-form theory against the **exact spherical channel** (no
+Fresnel approximation) built by `cf.channel_full`.
 
 ## Conventions
 
