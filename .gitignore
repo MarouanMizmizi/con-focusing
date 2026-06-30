@@ -1,0 +1,22 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+
+# Release bundles (published as GitHub Release assets, not tracked in-repo)
+*.zip
+
+# MATLAB figure-suite scratch output
+code/matlab/out/
+code/matlab/**/preview/

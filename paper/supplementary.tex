@@ -1,0 +1,581 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{cite}
+\usepackage{xr}
+\externaldocument{main}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\Si}{Si}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\bigO}{\mathcal{O}}
+\newcommand{\lilo}{\mathrm{o}}
+\newcommand{\softO}{\widetilde{\mathcal{O}}}
+\newcommand{\NF}{N_{\mathrm{F}}}
+\newcommand{\NFs}{N_{\mathrm{F}}^{\star}}
+\newcommand{\NFe}{N_{\mathrm{F}}^{\mathrm{eff}}}
+\newcommand{\gfoc}{G_{\mathrm{foc}}}
+\newcommand{\gff}{G_{\mathrm{FF}}}
+\newcommand{\geig}{G_{\mathrm{eig}}}
+\newcommand{\gcf}{G_{\mathrm{cf}}}
+\newcommand{\wt}{\bm{w}_{\mathrm{t}}}
+\newcommand{\wrx}{\bm{w}_{\mathrm{r}}}
+\newcommand{\bH}{\bm{H}}
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+
+\begin{document}
+\title{Supplementary Material for\\``From Focusing to Con-Focusing:
+Optimal Power Transfer in Line-of-Sight Near-Field MIMO''}
+\author{Marouan~Mizmizi,~\IEEEmembership{Member,~IEEE,}
+and~Sanzhar~Yergaliyev,~\IEEEmembership{Student~Member,~IEEE}%
+\thanks{The authors are with the Department of Electronics, Information
+and Bioengineering (DEIB), Politecnico di Milano, 20133 Milan, Italy
+(e-mail: marouan.mizmizi@polimi.it; sanzhar.yergaliyev@polimi.it).}}
+\maketitle
+
+This document collects the proofs of the results of the main paper.
+Cross-references to theorems, equations, and sections without the
+``S'' prefix refer to the main paper; objects internal to this
+supplement are prefixed with ``S''.
+
+\appendices
+
+%======================================================================
+\section{Auxiliary Oscillatory-Integral Estimates}\label{app:aux}
+%======================================================================
+
+Every gain in the paper is the squared modulus of an oscillatory
+integral over the normalized aperture $I = [-\tfrac12,\tfrac12]$. We
+collect, once, the three estimates used throughout, in the Landau
+notation of Section~\ref{sec:model}.
+
+\begin{lemma}\label{lem:osc}
+Let $b,\mu \in \mathbb{R}\setminus\{0\}$.
+\begin{enumerate}
+\item[(i)] For every $\beta \in \mathbb{R}$,
+$\bigl|\int_{I} e^{\,j(bs^{2}+\beta s)}\,ds\bigr| \le 4/\sqrt{|b|}$.
+\item[(ii)] $\int_{\mathbb{R}} e^{\,j\mu s^{2}}ds =
+\sqrt{\pi/|\mu|}\,e^{\,j(\pi/4)\operatorname{sgn}\mu}$, and truncating
+to $[a,b]$ with $0 \notin [a,b]$ changes the value by
+$\bigO\bigl(1/(\mu a)\bigr)$.
+\item[(iii)] For $\Phi(\bm q) = \bm q^{\top}\Omega\bm q$ with
+$\Delta = \det\Omega \neq 0$, eigenvalues $\mu_{1},\mu_{2}$, and
+signature $\sigma$,
+\begin{equation}\label{eq:planeval}
+\int_{\mathbb{R}^{2}} e^{\,j\Phi(\bm q)}\,d\bm q
+= \frac{\pi}{\sqrt{|\Delta|}}\,e^{\,j(\pi/4)\sigma},
+\end{equation}
+and restricting the domain to $I^{2}$ changes the modulus by
+$\bigO\bigl(\min_{i}|\mu_{i}|^{-1/2}\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{IEEEproof}
+Bound (i) is the Van der Corput second-derivative test
+\cite[Ch.~VIII]{Stein1993}. Bound (ii) is the Fresnel integral together
+with its stationary-phase truncation \cite[Ch.~3]{Olver1974}; the
+truncation error is one integration by parts,
+\begin{equation}\label{eq:ibp}
+\int_{a}^{b} e^{\,j\mu s^{2}}\,ds
+= \left[\frac{e^{\,j\mu s^{2}}}{2j\mu s}\right]_{a}^{b}
++ \frac{1}{2j\mu}\int_{a}^{b}\frac{e^{\,j\mu s^{2}}}{s^{2}}\,ds
+= \bigO\!\left(\frac{1}{\mu a}\right).
+\end{equation}
+Bound (iii) follows by diagonalizing $\Omega = R\,\mathrm{diag}(
+\mu_{1},\mu_{2})\,R^{\top}$ with $R$ a rotation: the substitution
+$\bm s = R^{\top}\bm q$ has unit Jacobian and separates the integral
+into two copies of (ii), with $|\mu_{1}\mu_{2}| = |\Delta|$, while the
+difference between the square $I^{2}$ and the plane is the edge slices,
+each bounded through (ii) by $\bigO(\min_{i}|\mu_{i}|^{-1/2})$.
+\end{IEEEproof}
+
+%======================================================================
+\section{Closed-Form Gains and the Crossover}\label{app:proofs-gains}
+%======================================================================
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:delta}]
+The field integral is $I = \int_{I^{2}} e^{\,j\Phi}$ with
+$\Phi(\bm q) = \bm q^{\top}\Omega\bm q$ and $\det\Omega = \Delta$
+(\eqref{eq:quadform}--\eqref{eq:Omega}). For $\Delta \neq 0$ the
+gradient $\nabla\Phi = 2\Omega\bm q$ vanishes only at the aperture
+centre $\bm q = 0$, where $\Phi = 0$: a single stationary point, so the
+gain is the coherent contribution of that centre. Lemma~\ref{lem:osc}(iii)
+evaluates it: $|I| = \pi/\sqrt{|\Delta|}$ up to the edge correction
+$\bigO(\min_{i}|\mu_{i}|^{-1/2})$, whence
+\begin{equation}
+G = |I|^{2} = \Theta\bigl(|\Delta|^{-1}\bigr),
+\end{equation}
+with constant $\pi^{2}$ as $\min_{i}|\mu_{i}| \to \infty$. When
+$\Delta \to 0$ one eigenvalue vanishes, the coherent band outgrows the
+aperture, and \eqref{eq:planeval} no longer applies; $G$ is then capped
+by the largest squared singular value of the kernel, the rank-one
+eigenbound of order $\NF^{-1}$, attained on the locus
+(Theorem~\ref{thm:confocus}).
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:regions}]
+Throughout, $\Si$ and the Fresnel function $F = C - jS$ are taken in
+their standard small- and large-argument expansions.
+
+\emph{(a) Far field ($\NF \to 0$).} The small-argument expansions
+$\Si(z) = z - z^{3}/18 + \bigO(z^{5})$ and
+$\varphi(\nu) = 1 + \bigO(\nu)$ (with $\nu_{+} - \nu_{-} = \NF$) give
+\begin{equation}
+\gfoc = 1 - \tfrac{\pi^{2}}{36}\NF^{2} + \bigO(\NF^{4}),
+\qquad
+\gff = 1 + \bigO(\nu_{+}),
+\end{equation}
+both tending to $1$.
+
+\emph{(b) MISO edge ($\rho \ll 1$).} The first claim is
+\eqref{eq:gfoc-cf} at $\NF \lesssim 1$. For the second, the difference
+quotient in \eqref{eq:gff-cf} converges to the derivative
+\eqref{eq:dnuphi} at $\nu_{0}$, whose modulus lies in
+$\tfrac{1}{2\sqrt{\nu_0}}[1 - \tfrac{2}{\pi}\nu_0^{-1/2},\,
+1 + \tfrac{2}{\pi}\nu_0^{-1/2}]$; squaring gives the
+$\Theta(\nu_{0}^{-1})$ law with leading constant $\tfrac14$.
+
+\emph{(c) Deep near field ($\NF \to \infty$).} The large-argument form
+$\nu\varphi(\nu) = \sqrt{2\nu}\,F(\sqrt{2\nu}) - (1-e^{-j\pi\nu})/(j\pi)$,
+the Fresnel bound
+$\nu_{\pm}\varphi(\nu_{\pm}) = \tfrac{1-j}{\sqrt{2}}\sqrt{\nu_{\pm}} + \bigO(1)$,
+and the exact identity
+$\sqrt{\nu_{+}} - \sqrt{\nu_{-}} = L_{\mathrm{r}}/\sqrt{\lambda D} = \sqrt{\rho\NF}$
+give
+\begin{equation}
+\gff^{1/2} = \frac{\sqrt{\nu_{+}} - \sqrt{\nu_{-}}}{\NF} + \bigO(\NF^{-1})
+= \sqrt{\frac{\rho}{\NF}} + \bigO(\NF^{-1}),
+\end{equation}
+so $\gff = \rho/\NF + \lilo(\NF^{-1})$. The cancellation is essential:
+for $\rho < 1$ the $\nu_{-}$ term removes half of the $\sqrt{\nu_{+}}$
+contribution, and dropping it would give
+$\bigl(\tfrac{1+\rho}{2\sqrt{\rho}}\bigr)^{2}\NF^{-1}$, which exceeds
+the eigenbound of Theorem~\ref{thm:confocus}(ii) and is therefore
+impossible. For focusing,
+$\Si(z) = \tfrac{\pi}{2} - \cos z/z + \bigO(z^{-2})$ gives
+\begin{equation}
+\gfoc = \NF^{-2}\bigl(1 + \bigO(\NF^{-1})\bigr).
+\end{equation}
+
+\emph{(d) The crossover at $\rho = 1$.} The crossover $\NFs$ has no
+closed form, and $\delta = \gfoc^{1/2} - \gff^{1/2}$, which shares the
+sign of $\gfoc - \gff$, is built from the oscillatory $\Si$ and $F$ and
+is not monotone, so uniqueness needs more than a sign of the
+derivative. We bound $\delta$ analytically away from the crossover and
+certify the single sign change in between; write
+$\sigma = (1+\rho^{2})/(2\rho) \ge 1$. For small $\NF$, the alternating
+series of $\Si$ and the entire series of $\nu\varphi$, with explicit
+tail bounds, give
+\begin{equation}\label{eq:smallNF}
+\delta = \frac{(2\sigma^{2}-1)\,\pi^{2}}{180}\,\NF^{2} + R,
+\qquad |R| \le 0.35\,(\sigma\NF)^{3},
+\end{equation}
+the cubic majorant constant $0.35$ being the certified sum of the
+leading series tails. The cubic stays below the quadratic, hence
+$\delta > 0$, while $(\sigma\NF) < (2\sigma^{2}-1)\pi^{2}/(63\sigma)$,
+i.e. for $\sigma\NF \le 0.157$ (worst case $\sigma = 1$). For large
+$\NF$, the bounds $|F - \tfrac{1-j}{2}| \le 2/(\pi z)$ and
+$\Si \le 1.852$ give $\gff^{1/2} \ge \sqrt{\rho/\NF} - 8/(\pi\NF)$ and
+$\gfoc^{1/2} \le 1.179/\NF$, so $\delta < 0$ once
+$\sqrt{\rho\NF} > 8/\pi + 1.179$, i.e. $\NF \ge 13.9/\rho$, tightening
+to $\NF \ge 6.02$ at $\rho = 1$ (where $\nu_{-} = 0$ halves the Fresnel
+tail to $4/\pi$). On the remaining interval $[0.157, 6.02]$ at
+$\rho = 1$, a verified computer-assisted certificate, Arb ball
+arithmetic fed by the analytic majorants above for $|\delta'|$ and
+$|\delta''|$, isolates a single sign change confined to
+$[1.94698, 1.94742]$, with $\delta' < 0$ throughout and every enclosure
+rigorously accounting for rounding; the same certificate confines the
+zeros for $\rho \in [0.1, 1]$ (Corollary~\ref{cor:map}). The
+certificate is provided as supplementary material
+(\texttt{certify\_crossover.py}).
+\end{IEEEproof}
+
+%======================================================================
+\section{Discretization and Path Loss}\label{app:discrete}
+%======================================================================
+
+\begin{proposition}[Sampling condition]\label{prop:sampling}
+With $d_{\mathrm{t}} = L_{\mathrm{t}}/(N-1)$, $d_{\mathrm{r}} =
+L_{\mathrm{r}}/(M-1)$, the sums
+\eqref{eq:gfoc-sum}--\eqref{eq:gff-sum} agree with their continuous
+limits up to a relative error $\bigO(1/N) + \bigO(1/M)$ provided each
+residual phase is sampled above Nyquist. The binding term is the
+steering quadratic phase, requiring $N > N_{\mathrm{t}} + \NF$ and
+$M > N_{\mathrm{r}} + \NF$; for equal apertures ($\rho = 1$,
+$N_{\mathrm{t}} = N_{\mathrm{r}} = \NF$) this is $N, M > 2\NF$. If
+violated, grating (alias) foci appear and the continuous comparison
+fails.
+\end{proposition}
+
+\begin{IEEEproof}
+The quadrature is exact once every residual phase is sampled above
+Nyquist; the proof identifies the fastest phase and reads off the rate.
+The instantaneous frequency of the steering quadratic phase
+$e^{-j\pi(x-y)^{2}/(\lambda D)}$ in $x$ is $|x-y|/(\lambda D) \le
+c_{+}/(\lambda D)$, $c_{+} = (L_{\mathrm{t}}+L_{\mathrm{r}})/2$, larger
+than the $|y|/(\lambda D) \le L_{\mathrm{r}}/(2\lambda D)$ of the
+bilinear kernel $e^{jkxy/D}$; it is therefore binding. Sampling above
+twice it, $1/d_{\mathrm{t}} > 2c_{+}/(\lambda D)$, gives $N - 1 >
+L_{\mathrm{t}}(L_{\mathrm{t}}+L_{\mathrm{r}})/(\lambda D) =
+N_{\mathrm{t}} + \NF$ (the bilinear kernel alone would give only
+$\NF$), and symmetrically $M - 1 > N_{\mathrm{r}} + \NF$. Poisson
+summation \cite[Ch.~VII]{Stein1993} then places all alias images
+outside the band, and the Euler--Maclaurin formula
+\cite[Ch.~8]{Olver1974} bounds the quadrature error by $\bigO(1/N) +
+\bigO(1/M)$. For half-wavelength spacing the condition holds
+automatically under Assumption~\ref{ass:paraxial} (it amounts to
+$L_{\mathrm{t}} + L_{\mathrm{r}} < 2D$).
+\end{IEEEproof}
+
+\begin{proposition}[Path loss, uniform in $\NF$]\label{prop:pathloss}
+Replace the unit-modulus entries by $H_{mn} = (D/d_{nm})
+e^{-jkd_{nm}}$ and set $\eta \le (L_{\mathrm{t}} +
+L_{\mathrm{r}})^{2}/(8D^{2})$. Then the relative perturbations obey,
+uniformly over the $\NF$ sweep, $|\Delta\gff|/\gff \le C_{1}\eta$,
+$|\Delta\gfoc|/\gfoc \le C_{2}\eta(1 + \ln_{+}\NF)$, and
+$|\Delta\geig|/\geig \le C_{3}\eta$, with absolute constants.
+\end{proposition}
+
+\begin{IEEEproof}
+Write the amplitude taper as $A(s) = (1+s^{2}/D^{2})^{-1/2}$, so that
+$\eta$ bounds its deviation from unity over the aperture; we bound each
+gain by the tool matched to its structure.
+\emph{Steering.} The trapezoid collapse applies to the perturbed
+integrand, and Lemma~\ref{lem:osc}(i) localizes the perturbation to the
+same coherent strip $|s| \lesssim \sqrt{\lambda D}$ that carries the
+main term, giving $|\Delta\gff^{1/2}| \le C\eta\sqrt{\lambda
+D}/L_{\mathrm{t}}$, of the same order as $\gff^{1/2}$ itself.
+\emph{Focusing.} Split at the focal-spot scale $|x| \le \lambda
+D/L_{\mathrm{r}}$ and integrate by parts in $y$ outside it; the
+harmonic integral yields the $\ln_{+}\NF$ factor.
+\emph{Eigenbound.} Extend $A - 1$ to a $C^{2}$
+compactly supported function and expand it in modulations:
+$\Delta\bH = \tfrac{1}{2\pi}\int \hat a(\omega)\,
+\mathrm{D}_{x}(\omega)\bH\mathrm{D}_{y}(\omega)^{H} d\omega$ with
+unitary diagonal $\mathrm{D}$'s, so $\|\Delta\bH\|_{2} \le
+\tfrac{1}{2\pi}\|\hat a\|_{1}\sigma_{\max} \le C\eta\,\sigma_{\max}$
+and Weyl's perturbation inequality \cite[Ch.~7]{HornJohnson2013}
+concludes; no lower bound on $\geig$ is required. All three bounds control the field-level (square-root)
+perturbation; the relative power perturbation is at most twice as
+large to first order, which the constants absorb.
+\end{IEEEproof}
+
+%======================================================================
+\section{The Confocal Landscape and the Con-Focusing Law}
+\label{app:landscape}
+%======================================================================
+
+The field integral \eqref{eq:gAB} of Section~\ref{sec:gains}
+generalizes, with transverse offsets $(\alpha, \beta)$, to
+$G(A,B,\alpha,\beta) = |I(A,B,\alpha,\beta)|^{2}$,
+\begin{equation}\label{eq:gABoff}
+I(A,B,\alpha,\beta) = \iint_{[-\frac12,\frac12]^{2}}
+e^{j\Phi(u,v)}\,du\,dv ,
+\end{equation}
+with $\Phi = Au^{2} + Bv^{2} + 2\pi\NF uv + \alpha u + \beta v$; as in
+Appendix~\ref{app:proofs-gains}, all bounds are derived on $I$ and
+squared at the end.
+The quadratic form degenerates iff $AB = \pi^{2}\NF^{2}$, which is
+equivalent to $r_{\mathrm{t}} + r_{\mathrm{r}} = D$ (signed radii):
+the confocal ridge. Steering sits at $(A,B) =
+(-\pi N_{\mathrm{t}}, -\pi N_{\mathrm{r}})$, which satisfies the
+ridge condition; focusing sits at $(0,0)$, which does
+not. Conjugating the integrand and flipping $v$ shows
+$G(A,B,\alpha,\beta) = G(-A,-B,-\alpha,\beta)$, which proves
+Theorem~\ref{thm:landscape}(d) (FF equals the midpoint confocal pair
+$(\pi N_{\mathrm{t}}, \pi N_{\mathrm{r}})$) and the degeneracy of
+the converging and conjugate con-focusing branches
+(Theorem~\ref{thm:confocus}).
+
+\subsection{Off the ridge}
+For $A \neq 0$, completing the square in $u$ writes
+$I = \int_{I}\Psi(v)\,e^{\,jB_{\mathrm{eff}}v^{2}}\,dv$, with effective
+curvature $B_{\mathrm{eff}} = B - \pi^{2}\NF^{2}/A$ and
+$\Psi(v) = \int_{I}e^{\,jA(u-u_{\star})^{2}}\,du$ an incomplete Fresnel
+integral about the stationary point
+$u_{\star}(v) = -(\pi\NF v + \alpha/2)/A$. Split
+$\Psi = \sqrt{\pi/|A|}\,e^{\,j\vartheta} + R$: the constant part times
+the $v$-integral, bounded by Lemma~\ref{lem:osc}(i), produces the first
+term of \eqref{eq:lemB}, while the tail obeys
+$|R(v)| \le 2/\bigl(\pi|A|\,\mathrm{dist}(u_{\star}(v),\partial I)\bigr)$
+by Lemma~\ref{lem:osc}(ii), and $\int_{I}|R(v)|\,dv$ is a harmonic
+integral whose worst case is the window centred at $u_{\star} = 0$,
+yielding the logarithmic remainder. Uniformly in $(\alpha, \beta)$,
+\begin{equation}\label{eq:lemB}
+|I| \le \frac{4\sqrt{\pi}}{\sqrt{|AB - \pi^{2}\NF^{2}|}}
++ \frac{4}{\pi\NF}\Bigl(1 + \ln_{+}\frac{3\pi\NF}{2\sqrt{|A|}}\Bigr),
+\end{equation}
+whose square is Theorem~\ref{thm:landscape}(c). The case $A = 0$,
+$B \neq 0$ (and $B = 0$, $A \neq 0$) follows by the symmetry
+$G(A,B,\alpha,\beta) = G(B,A,\beta,\alpha)$, reducing the $v$- (resp.\
+$u$-) integral first; the case $A = B = 0$ (focusing family, any
+offset) is handled directly, giving
+$|I| \le \tfrac{2}{\pi\NF}(1 + \ln\tfrac{\pi\NF}{2})$, hence
+$G = \bigO(\NF^{-2}\ln^{2}\NF)$.
+
+\subsection{On the ridge}
+Parametrize $A = \pi\NF\tau$, $B = \pi\NF/\tau$. The quadratic form
+is the exact square $\tfrac{\pi\NF}{\tau}(\tau u + v)^{2}$;
+substituting $s = \tau u + v$ collapses \eqref{eq:gAB} to a
+one-dimensional Fresnel integral against a trapezoidal window, and a
+stationary-phase evaluation with explicit remainder gives
+\begin{equation}\label{eq:ridge}
+G_{\mathrm{ridge}}(\tau) = \frac{\min(1,\tau)^{2}}{\tau\NF}
+\Bigl(1 + O\!\Bigl(\frac{\ln\NF}{\sqrt{\NF}}\Bigr)\Bigr):
+\end{equation}
+every ridge pair is order-optimal with power-gain constant
+$\kappa(\tau) = \min(\tau, 1/\tau) \le 1$, maximized at
+$\tau = 1$, which is the equal-subtense pair \eqref{eq:law}; steering corresponds to $\tau = 1/\rho$, with constant
+$\rho$.
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:confocus}]
+\emph{(i) The law attains the ridge crest.} This is \eqref{eq:ridge} at
+$\tau = 1$, where $\kappa(\tau) = \min(\tau,1/\tau)$ is maximal.
+
+\emph{(ii) The crest meets the eigenbound.} Any unit-norm pair obeys
+the rank-one (SVD) bound
+\begin{equation}
+G = \frac{|\wrx^{H}\bH\wt|^{2}}{NM}
+\le \frac{\sigma_{\max}(\bH)^{2}}{NM},
+\end{equation}
+with equality at the dominant singular vectors; it thus bounds every
+rank-one scheme, amplitude-tapered or channel-aware. Factor
+$\bH = \bm{D}_{\mathrm{r}}\bm{K}\bm{D}_{\mathrm{t}}$,
+where $\bm{D}_{\mathrm{t}}, \bm{D}_{\mathrm{r}}$ are diagonal
+unit-modulus matrices carrying the separable quadratic phases
+$e^{-jkx_{n}^{2}/2D}$, $e^{-jky_{m}^{2}/2D}$ and $\bm{K}_{mn} =
+e^{\,jkx_{n}y_{m}/D}$ is the bilinear kernel; unitary diagonal factors
+leave singular values unchanged, so $\sigma_{\max}(\bH) =
+\sigma_{\max}(\bm{K})$. The continuous kernel
+$\bm{K}(u,v) = e^{\,j\pi\NF\,uv}$ on $[-\tfrac12,\tfrac12]$ is, up to
+the interval scaling, exactly the finite-Fourier (band-limiting)
+operator whose singular functions are the prolate spheroidal wave
+functions \cite{SlepianPollak1961,BoydKogelnik1962,Borgiotti1966}; with
+time--bandwidth $c = \pi\NF/2$ its largest singular value is the
+prolate $\lambda_{0}(c)$, $1 - \lambda_{0}(c) = \bigO(\sqrt{c}\,e^{-2c})$.
+For continuous apertures this gives
+$\geig = \NF^{-1}\lambda_{0}(c)$. On a discrete array, by
+Proposition~\ref{prop:sampling} the discrete $\bm{K}$ agrees with this
+operator up to a relative $\bigO(1/N) + \bigO(1/M)$ once $N, M > 2\NF$, so
+\begin{equation}
+\geig = \NF^{-1}\bigl(1 + \bigO(\sqrt{\NF}\,e^{-\pi\NF})
++ \bigO(1/N) + \bigO(1/M)\bigr),
+\end{equation}
+the exponential being the prolate gap and the $\bigO(1/N)$ the
+discretization.
+
+\emph{(iii) Ratio.} Dividing (i) by (ii) and invoking
+\eqref{eq:deepNF} gives the deep-field ratio.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Lemma~\ref{lem:dof}]
+The argument has four steps: linearize the curvature mismatch in
+$\varepsilon$, convert it into the off-ridge discriminant, invoke the
+off-ridge upper bound for the outer ($3$-dB-loss) threshold, and the
+exact perturbed ridge reduction for the matching inner (persistence)
+threshold; the absolute-error form follows by a change of variables.
+
+\emph{Step 1 (curvature mismatch).} The focal phases of the con-focusing pair are computed for the estimated range $\widehat D = (1+\varepsilon)D$,
+so the applied per-aperture curvatures scale as $1/\widehat D$ while
+the true channel curvature scales as $1/D$. Writing
+$1/\widehat D = (1-\varepsilon+\bigO(\varepsilon^{2}))/D$, the residual
+quadratic-phase curvatures of \eqref{eq:gAB}, which vanish on the
+confocal ridge at $\varepsilon=0$, are
+\begin{align}
+A &= \pi\NF - \pi N_{\mathrm{t}}(1+\rho)\,\varepsilon
++ \bigO(\varepsilon^{2}), \label{eq:detune}\\
+B &= \pi\NF - \pi N_{\mathrm{r}}(1+\rho^{-1})\,\varepsilon
++ \bigO(\varepsilon^{2}).\nonumber
+\end{align}
+
+\emph{Step 2 (discriminant).} Substituting \eqref{eq:detune} into the
+ridge discriminant and using the identity
+$N_{\mathrm{t}}(1+\rho)+N_{\mathrm{r}}(1+\rho^{-1})
+= (L_{\mathrm{t}}+L_{\mathrm{r}})^{2}/(\lambda D) = 4\nu_{+}$,
+\begin{equation}\label{eq:disc}
+\begin{aligned}
+|AB - \pi^{2}\NF^{2}|
+&= \pi\NF\bigl[\pi N_{\mathrm{t}}(1+\rho)
+   + \pi N_{\mathrm{r}}(1+\rho^{-1})\bigr]|\varepsilon|\\
+&\quad + \bigO(\varepsilon^{2})
+= 4\pi^{2}\NF\,\nu_{+}|\varepsilon| + \bigO(\varepsilon^{2}):
+\end{aligned}
+\end{equation}
+the pair leaves the ridge at a rate set precisely by the
+joint-aperture Fresnel number $\nu_{+}$.
+
+\emph{Step 3 (outer threshold; necessity).} By the off-ridge bound
+\eqref{eq:lemB}, $g := G^{1/2} \le 4\sqrt{\pi}\,
+|AB-\pi^{2}\NF^{2}|^{-1/2} + \softO(\NF^{-1})$. The optimal gain is
+$G_{\star} = \NF^{-1}(1+\lilo(1))$ by \eqref{eq:ridge} at $\tau=1$, so
+falling more than $3$~dB below it means $G \le \tfrac14\NF^{-1}$,
+i.e.\ $g \le \tfrac12\NF^{-1/2}$. The leading term of \eqref{eq:lemB}
+reaches this value when $|AB-\pi^{2}\NF^{2}| = 64\pi\NF$, which by
+\eqref{eq:disc} is $|\varepsilon| = 16/(\pi\nu_{+})$. For
+$|\varepsilon|$ beyond this the upper bound \emph{forces} the loss,
+giving the outer threshold.
+
+\emph{Step 4 (inner threshold; persistence).} That the gain genuinely
+\emph{persists} near the optimum below an $\bigO(1/\nu_{+})$ scale
+requires a matching lower bound, obtained from the exact ridge
+reduction perturbed to second order. For general $\rho$ the detuned form $Q = \bm{q}^{H}\Omega\bm{q}$ in
+\eqref{eq:gAB} has trace $A+B = 2\pi\NF - 4\pi\nu_{+}\varepsilon +
+\bigO(\varepsilon^{2})$ and determinant \eqref{eq:disc}, hence
+eigenvalues $\mu_{1} = 2\pi\NF + \bigO(\varepsilon)$ (the on-ridge
+curvature) and $\mu_{2} = \Delta/\mu_{1} = -2\pi\nu_{+}\varepsilon +
+\bigO(\varepsilon^{2})$ (the transverse curvature). To first order the
+on-ridge direction is undetuned, while the transverse direction
+acquires the quadratic phase $\mu_{2}w^{2}$ over an $\bigO(1)$ extent of
+the normalized aperture; the gain therefore stays within $3$~dB of its
+$\varepsilon=0$ value as long as $|\mu_{2}| = \bigO(1)$, i.e.\
+$|\varepsilon| \le c_{1}/\nu_{+}$ for a constant $c_{1}>0$ bounded
+uniformly in $\rho$, the inner threshold. For $\rho=1$ the
+eigen-directions are $s=(u+v)/\sqrt2$, $w=(u-v)/\sqrt2$ and the integral
+factors exactly,
+\begin{equation}\label{eq:Qdiag}
+Q = (2\pi\NF-\bar\delta)\,s^{2} - \bar\delta\,w^{2},
+\qquad \bar\delta = 2\pi\nu_{+}\varepsilon,
+\end{equation}
+recovering the threshold with an explicit constant.
+
+\emph{Absolute-error form.} With $\Delta D = \varepsilon D$ and
+$\nu_{+} = (L_{\mathrm{t}}+L_{\mathrm{r}})^{2}/(4\lambda D)$, the
+relative bound $|\varepsilon| \le c_{1}/\nu_{+}$ becomes
+$|\Delta D| \le 4c_{1}\lambda\,(D/(L_{\mathrm{t}}+L_{\mathrm{r}}))^{2}$,
+which is \eqref{eq:dof}; the two thresholds pin the implied constant
+between $4c_{1}$ and $64/\pi$, and evaluating the closed-form gain at
+the perturbed ridge places the sharp value $c_{0} \approx 3/\pi$ inside
+this band.
+\end{IEEEproof}
+
+%======================================================================
+\section{Rotations: Tilt and Roll}\label{app:rotations}
+%======================================================================
+
+The strategy is to reduce the off-boresight gains to the boresight ones
+by projecting each aperture onto the broadside plane: an affine map
+turns every boresight functional into the same functional of the
+projected apertures, with $\NF \mapsto \NFe$ and the cross terms scaled
+by $\cos\phi$; the two proofs then read off the tilt and the roll.
+
+With the projector reduction of Section~\ref{sec:confocus} (the exact
+identity $d^{2} = (D+a)^{2} + c^{2}$, longitudinal offset $a$,
+transverse part $c^{2}$ of \eqref{eq:lawcos}), the paraxial expansion
+carries a third-order remainder,
+\begin{equation}\label{eq:offb-exp}
+d = D + a + \frac{c^{2}}{2D} + \varepsilon_{3},
+\qquad
+|\varepsilon_{3}| \le \frac{c_{+}^{2}\tilde a}{2D(D - \tilde a)}
++ \frac{c_{+}^{4}}{8(D-\tilde a)^{3}},
+\end{equation}
+with $\tilde a = \tfrac12(L_{\mathrm{t}}|\sin\theta_{\mathrm{t}}| +
+L_{\mathrm{r}}|\sin\theta_{\mathrm{r}}|)$,
+$c_{+} = \tfrac12(L_{\mathrm{t}}\cos\theta_{\mathrm{t}} +
+L_{\mathrm{r}}\cos\theta_{\mathrm{r}})$ the projected joint
+half-aperture, and $\tilde\nu_{+} = c_{+}^{2}/(\lambda D)$ its Fresnel
+number: off boresight, validity requires the additional cubic (coma)
+condition $\pi\tilde\nu_{+}\tilde a/D \ll 1$.
+
+Substituting \eqref{eq:lawcos} and conjugating the appropriate phases
+leaves, in the projected coordinates, the two residual kernels
+\eqref{eq:twistkernels}. The affine map $x \mapsto \tilde x =
+x\cos\theta_{\mathrm{t}}$ (and $y \mapsto \tilde y$) pushes the
+normalized uniform aperture measure onto the projected apertures
+$L_{\mathrm{t}}\cos\theta_{\mathrm{t}}$, $L_{\mathrm{r}}
+\cos\theta_{\mathrm{r}}$, so every boresight quantity is the same
+functional of these two integrals with $\NF \mapsto \NFe$ and the
+cross terms scaled by $\cos\phi$.
+
+\begin{IEEEproof}[Proof of Corollary~\ref{cor:rotations}]
+At $\phi = 0$, \eqref{eq:lawcos} reduces to $c^{2} = (\tilde x -
+\tilde y)^{2}$ and \eqref{eq:twistkernels} become the focusing kernel
+$e^{jk\tilde x\tilde y/D}$ and the steered quadratic phase
+$e^{-jk(\tilde x - \tilde y)^{2}/(2D)}$, identical to the boresight integrands
+\eqref{eq:gfoc-sum}--\eqref{eq:gff-sum} in $(\tilde x, \tilde y)$.
+Every result of Theorems~\ref{thm:closedform}--\ref{thm:confocus} and
+Corollary~\ref{cor:map} is a functional of these integrals and of the
+prolate decomposition of the focusing kernel, whose time--bandwidth
+product is $\pi\NFe/2$; hence they transfer verbatim under
+\eqref{eq:angmap}. The crossover value follows from
+Theorem~\ref{thm:regions} with $\NF \mapsto \NFe$, giving
+$\NFs(\theta) = 1.947/(\cos\theta_{\mathrm{t}}\cos\theta_{\mathrm{r}})$.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Proposition~\ref{prop:roll}]
+For general $\phi$ the cross-coupling parameter of
+\eqref{eq:twistkernels} is $\NFe\cos\phi$, so the confocal ridge of
+the modified kernel is $AB = \pi^{2}(\NFe\cos\phi)^{2}$ in the
+curvature coordinates \eqref{eq:AB} of the projected apertures, with
+per-aperture numbers $N_{\mathrm{t}}^{\mathrm{eff}} =
+(L_{\mathrm{t}}\cos\theta_{\mathrm{t}})^{2}/(\lambda D)$,
+$N_{\mathrm{r}}^{\mathrm{eff}}$, and $\NFe =
+\sqrt{N_{\mathrm{t}}^{\mathrm{eff}} N_{\mathrm{r}}^{\mathrm{eff}}}$.
+
+\emph{(a)} Steering sets both focal depths to infinity,
+i.e.\ $A = -\pi N_{\mathrm{t}}^{\mathrm{eff}}$ and $B = -\pi
+N_{\mathrm{r}}^{\mathrm{eff}}$, whence $AB = \pi^{2}
+N_{\mathrm{t}}^{\mathrm{eff}} N_{\mathrm{r}}^{\mathrm{eff}} =
+\pi^{2}(\NFe)^{2}$ and the off-ridge discriminant is
+\begin{equation}\label{eq:twistdisc}
+\begin{aligned}
+AB - \pi^{2}(\NFe\cos\phi)^{2}
+&= \pi^{2}(\NFe)^{2}(1 - \cos^{2}\phi)\\
+&= \pi^{2}(\NFe)^{2}\sin^{2}\phi .
+\end{aligned}
+\end{equation}
+The off-ridge bound \eqref{eq:lemB} then gives
+\begin{equation}
+\begin{aligned}
+G^{1/2}
+&\le \frac{4\sqrt{\pi}}{\sqrt{\pi^{2}(\NFe)^{2}\sin^{2}\phi}}
+   + \softO(\NF^{-1})\\
+&= \frac{4}{\sqrt{\pi}\,\NFe|\sin\phi|} + \softO(\NF^{-1}),
+\end{aligned}
+\end{equation}
+so for fixed $\phi \neq 0$, $G = \softO(\NF^{-2})$.
+
+\emph{(b)} The focusing gain is \eqref{eq:gfoc-cf} evaluated at the
+cross-coupling $\NFe\cos\phi$,
+$\gfoc = [\tfrac{2}{\pi\NFe\cos\phi}\Si(\tfrac{\pi\NFe\cos\phi}{2})]^{2}$,
+which is decreasing in its argument and hence increasing as $\phi$
+grows; as $\phi \to \pi/2$ the argument $\to 0$, $\Si(z) = z + \bigO
+(z^{3})$, and $\gfoc \to 1$: the kernel \eqref{eq:twistkernels} is
+then separable and all $NM$ pairs combine coherently. Dividing by the
+upper bound of (a), $\gfoc/\gff^{\mathrm{ub}} \asymp \tan^{2}\phi$; since
+$\gff \le \gff^{\mathrm{ub}}$, focusing exceeding the bound implies
+$\gfoc > \gff$ a fortiori, so the condition $\tan^{2}\phi = 1$ gives a
+\emph{conservative} dominance angle $\phi_{c} \to 45^{\circ}$ as
+$\NFe \to \infty$. Finite-$\NFe$ corrections, valid within the
+paraxial-plus-coma regime of this appendix, place it near
+$50^{\circ}$--$55^{\circ}$ at moderate Fresnel numbers.
+
+\emph{(c)} The ridge $AB = \pi^{2}(\NFe\cos\phi)^{2}$ is nonempty; its
+equal-subtense ($\tau = 1$) member has $A = B = \pi\NFe\cos\phi$.
+With $A = \pi N_{\mathrm{t}}^{\mathrm{eff}}(D/r_{\mathrm{t}} - 1)$ from
+\eqref{eq:AB} and $N_{\mathrm{t}}^{\mathrm{eff}} = \NFe$ at $\rho = 1$,
+this reads $D/r_{\mathrm{t}} - 1 = \cos\phi$, i.e.\
+$r_{\mathrm{t}}^{\star} = r_{\mathrm{r}}^{\star} = D/(1+\cos\phi)$; the
+general asymmetric pair solves $A = B = \pi\NFe\cos\phi$ for
+$(r_{\mathrm{t}}, r_{\mathrm{r}})$. On this ridge \eqref{eq:ridge}
+with $\NF \mapsto \NFe\cos\phi$ yields $G = \Theta((\NFe\cos\phi)^{-1})$
+for $\NFe\cos\phi \gg 1$, matching the eigenbound order; once
+$\NFe\cos\phi \lesssim 1$ (roll near $\pi/2$) the kernel is essentially
+separable and $G = \Theta(1)$, so the roll-corrected pair dominates
+both (a) and (b) at every $\phi$.
+\end{IEEEproof}
+
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+\end{document}
